@@ -136,8 +136,8 @@ Jalankan notebook secara berurutan mulai dari 01 hingga 08.
 Untuk notebook 05 dan 06 di HPC dengan SLURM, ajukan tugas melalui skrip `sbatch`. Environment `env_skripsi` diaktifkan di dalam skrip tersebut.
 
 ```bash
-sbatch submit_job.sh   # ekstraksi fungsi biologis dengan LLM (process_dataset.py)
-sbatch submit_re.sh    # representasi semantik hingga ekstraksi relasi
+sbatch submit_job.sh   # ekstraksi fungsi biologis dengan LLM (ekstraksi_function_qwen.py). ubah format file dari ipynb menjadi py
+sbatch submit_re.sh    # representasi semantik hingga ekstraksi relasi.  ubah format file dari ipynb menjadi py
 ```
 
 Partisi `short` pada HPC tidak memiliki GPU, sehingga tahap ini berjalan di CPU.
