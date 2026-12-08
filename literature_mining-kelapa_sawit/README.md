@@ -1,68 +1,67 @@
-# *Literature Mining* Berbasis *Natural Language Processing* untuk Ekstraksi Pengetahuan pada Riset Kelapa Sawit
+# Literature Mining Based on Natural Language Processing for Knowledge Extraction in Oil Palm Research
 
-Repositori ini memuat kode komputasi dan alur kerja (*pipeline*) penelitian skripsi mengenai *literature mining* berbasis *Natural Language Processing* (NLP) untuk mengekstraksi gen, spesies, dan fungsi biologis kelapa sawit (*Elaeis guineensis*) dari artikel ilmiah PubMed, serta mengidentifikasi hubungan antara gen dan fungsi biologisnya.
+This repository contains the code and workflow (pipeline) of an undergraduate thesis on literature mining based on Natural Language Processing (NLP). The pipeline extracts genes, species, and biological functions of oil palm (*Elaeis guineensis*) from PubMed scientific articles and identifies the relationships between genes and their biological functions.
 
-## Informasi Skripsi
+## Thesis Information
 
-- **Judul Skripsi:** *Literature Mining* Berbasis *Natural Language Processing* untuk Ekstraksi Pengetahuan pada Riset Kelapa Sawit
-- **Peneliti / Penulis:** Raudhatul Jannah
-- **NIM:** 2303135269
-- **Dosen Pembimbing:** Tisha Melia, B.Sc., M.Sc., Ph.D.
-- **Program Studi / Jurusan / Fakultas:** S1 Sistem Informasi, Jurusan Ilmu Komputer, Fakultas Matematika dan Ilmu Pengetahuan Alam
-- **Perguruan Tinggi:** Universitas Riau
+- **Thesis Title:** Literature Mining Based on Natural Language Processing for Knowledge Extraction in Oil Palm Research
+- **Researcher / Author:** Raudhatul Jannah
+- **Student ID (NIM):** 2303135269
+- **Supervisor:** Tisha Melia, B.Sc., M.Sc., Ph.D.
+- **Study Program / Department / Faculty:** Bachelor's Program in Information Systems, Department of Computer Science, Faculty of Mathematics and Natural Sciences
+- **University:** Universitas Riau
 
-## Ringkasan Penelitian
+## Research Summary
 
-Informasi tentang gen dan fungsi biologis kelapa sawit tersebar di banyak artikel ilmiah, sehingga penelusuran manual memakan waktu. Proyek ini membangun *pipeline* otomatis untuk mengekstraksi entitas gen, spesies, dan fungsi biologis dari abstrak artikel, lalu menghubungkan gen dengan fungsi biologisnya.
+Information about oil palm genes and their biological functions is scattered across many scientific articles, which makes manual searching time-consuming. This project builds an automated pipeline that extracts gene, species, and biological function entities from article abstracts and then links each gene to its biological function.
 
-**Karakteristik Utama Pipeline:**
+**Key Pipeline Characteristics:**
 
-- **Pengumpulan Data:** artikel dari PubMed (judul dan abstrak) menggunakan Biopython (modul Entrez) dengan kata kunci kelapa sawit (*Elaeis guineensis*) dan kerabat dekatnya dalam famili Arecaceae (*Elaeis oleifera*, *Cocos nucifera*, *Phoenix dactylifera*).
-- **Preprocessing:** pemeriksaan *missing value* dan penyaringan berdasarkan kata kunci domain gen menggunakan *regular expression*.
-- **Ekstraksi Gen dan Spesies (3 pendekatan dibandingkan):**
-  - BioBERT (*fine-tuning* pada dataset BC2GM)
-  - PubMedBERT (*fine-tuning* pada dataset BC2GM)
-  - PubTator3 (melalui API)
-  - Entitas spesies untuk BioBERT dan PubMedBERT diekstraksi dengan OpenMed-NER-SpeciesDetect-BioClinical-108M.
-- **Ekstraksi Fungsi Biologis (2 pendekatan dibandingkan):** *pattern matching* manual (*regular expression*) dan LLM Qwen2.5-7B-Instruct.
-- **Identifikasi Relasi Gen–Fungsi:**
-  - Representasi semantik dengan BioBERT (*mean pooling*, vektor 768 dimensi)
-  - Kemiripan semantik dengan *cosine similarity* (ambang batas 0,4)
-  - Pembobotan spesies (kelapa sawit 1,5; spesies lain 1,0)
-  - Validasi relasi dengan Qwen2.5-7B-Instruct (faktor validasi 1,0 untuk YES dan 0,2 untuk NO)
-- **Normalisasi dan Pemetaan Gen:** penyebutan gen dipetakan ke *Gene ID* dan simbol resmi menggunakan PubTator3 dan NCBI Gene (E-utilities), lalu disusun menjadi tabel *master gene*.
-- **Evaluasi:** keputusan LLM dibandingkan dengan penilaian manual pada 100 sampel (*Accuracy*, *Precision*, *Recall*, *F1-Score*).
+- **Data Collection:** PubMed articles (titles and abstracts) retrieved with Biopython (Entrez module) using keywords for oil palm (*Elaeis guineensis*) and its close relatives in the Arecaceae family (*Elaeis oleifera*, *Cocos nucifera*, *Phoenix dactylifera*).
+- **Preprocessing:** missing value checking and filtering by gene-domain keywords using regular expressions.
+- **Gene and Species Extraction (3 approaches compared):**
+  - BioBERT (fine-tuned on the BC2GM dataset)
+  - PubMedBERT (fine-tuned on the BC2GM dataset)
+  - PubTator3 (via API)
+  - Species entities for BioBERT and PubMedBERT are extracted with OpenMed-NER-SpeciesDetect-BioClinical-108M.
+- **Biological Function Extraction (2 approaches compared):** manual pattern matching (regular expressions) and the LLM Qwen2.5-7B-Instruct.
+- **Gene–Function Relation Identification:**
+  - Semantic representation with BioBERT (mean pooling, 768-dimensional vectors)
+  - Semantic similarity with cosine similarity (threshold 0.4)
+  - Species weighting (oil palm 1.5; other species 1.0)
+  - Relation validation with Qwen2.5-7B-Instruct (validation factor 1.0 for YES and 0.2 for NO)
+- **Gene Normalization and Mapping:** gene mentions are mapped to Gene IDs and official symbols using PubTator3 and NCBI Gene (E-utilities), then compiled into a master gene table.
+- **Evaluation:** LLM decisions are compared with manual assessment on 100 samples (Accuracy, Precision, Recall, F1-Score).
 
-## Alur Kerja Notebook (`notebooks/`)
+## Notebook Workflow (`notebooks/`)
 
-Seluruh kode eksperimen disusun berurutan di dalam direktori `notebooks/`:
+All experiment code is arranged sequentially in the `notebooks/` directory:
 
-| No. | File Notebook | Deskripsi Tahapan |
+| No. | Notebook File | Stage Description |
 |---|---|---|
-| 01 | `pengumpulanData_prepocessing.ipynb` | Pengambilan artikel dari PubMed (Biopython Entrez), penyaringan abstrak kosong, entri buku, dan duplikat, pemeriksaan *missing value*, serta *filtering* kata kunci domain gen. |
-| 02 | `ner_biobert.ipynb` | *Fine-tuning* BioBERT pada BC2GM, ekstraksi gen dan spesies (OpenMed), dan *post-processing* entitas. |
-| 03 | `ner_pubmedbert.ipynb` | *Fine-tuning* PubMedBERT pada BC2GM dengan konfigurasi yang sama, serta ekstraksi gen dan spesies. |
-| 04 | `ner_pubtator.ipynb` | Penarikan anotasi gen dan spesies dari API PubTator3 (*batch* 50 PMID). |
-| 05 | `ekstraksi_function_qwen.ipynb` | Ekstraksi fungsi biologis dengan Qwen2.5-7B-Instruct (dijalankan di HPC Mahameru BRIN via SLURM). |
-| 06 | `representasi_semantik+cosine+relation_extraction.ipynb` | Representasi vektor BioBERT, perhitungan *cosine similarity*, pembobotan spesies, ekstraksi relasi dengan Qwen2.5-7B-Instruct, dan deduplikasi. |
-| 07 | `normalisasi.ipynb` | Normalisasi gen ke *Gene ID* dan simbol resmi (PubTator3 dan NCBI E-utilities), serta penyusunan *master gene*. |
-| 08 | `bab4_dan_evaluasi.ipynb` | Perbandingan model NER (diagram Venn), perbandingan metode ekstraksi fungsi, grafik, dan evaluasi akhir (*confusion matrix* dan metrik). |
+| 01 | `pengumpulanData_prepocessing.ipynb` | Retrieving articles from PubMed (Biopython Entrez), removing empty abstracts, book entries, and duplicates, checking missing values, and filtering by gene-domain keywords. |
+| 02 | `ner_biobert.ipynb` | Fine-tuning BioBERT on BC2GM, gene and species extraction (OpenMed), and entity post-processing. |
+| 03 | `ner_pubmedbert.ipynb` | Fine-tuning PubMedBERT on BC2GM with the same configuration, followed by gene and species extraction. |
+| 04 | `ner_pubtator.ipynb` | Retrieving gene and species annotations from the PubTator3 API (batches of 50 PMIDs). |
+| 05 | `ekstraksi_function_qwen.ipynb` | Biological function extraction with Qwen2.5-7B-Instruct (run on the BRIN Mahameru HPC via SLURM). |
+| 06 | `representasi_semantik+cosine+relation_extraction.ipynb` | BioBERT vector representation, cosine similarity calculation, species weighting, relation extraction with Qwen2.5-7B-Instruct, and deduplication. |
+| 07 | `normalisasi.ipynb` | Gene normalization to Gene IDs and official symbols (PubTator3 and NCBI E-utilities), and construction of the master gene table. |
+| 08 | `bab4_dan_evaluasi.ipynb` | Comparison of NER models (Venn diagram), comparison of function extraction methods, charts, and final evaluation (confusion matrix and metrics). |
 
-## Sumber Data dan Model
+## Data and Model Sources
 
-- **PubMed (NCBI)**: artikel diambil lewat Biopython (modul Entrez) menggunakan E-utilities. https://pubmed.ncbi.nlm.nih.gov/
-- **BC2GM (BioCreative II Gene Mention)**: dataset untuk *fine-tuning* pengenalan entitas gen.
-- **PubTator3**: anotasi entitas gen dan spesies melalui API, dan pengambilan ulang anotasi untuk normalisasi. https://www.ncbi.nlm.nih.gov/research/pubtator3/
-- **NCBI Gene (E-utilities)**: simbol resmi dan deskripsi gen berdasarkan *Gene ID*.
-- **Model Hugging Face:**
-  - `dmis-lab/biobert-base-cased-v1.1` (*fine-tuning* NER)
-  - `dmis-lab/biobert-v1.1` (representasi semantik)
+- **PubMed (NCBI)**: articles retrieved with Biopython (Entrez module) using E-utilities. https://pubmed.ncbi.nlm.nih.gov/
+- **BC2GM (BioCreative II Gene Mention)**: dataset for fine-tuning gene entity recognition.
+- **PubTator3**: gene and species entity annotations via API, and re-retrieval of annotations for normalization. https://www.ncbi.nlm.nih.gov/research/pubtator3/
+- **NCBI Gene (E-utilities)**: official symbols and gene descriptions based on Gene IDs.
+- **Hugging Face Models:**
+  - `dmis-lab/biobert-base-cased-v1.1` (NER fine-tuning)
+  - `dmis-lab/biobert-v1.1` (semantic representation)
   - `microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext`
   - OpenMed-NER-SpeciesDetect-BioClinical-108M
   - `Qwen/Qwen2.5-7B-Instruct`
 
-
-## Struktur Repositori
+## Repository Structure
 
 ```
 literature_mining-kelapa_sawit/
@@ -78,70 +77,72 @@ literature_mining-kelapa_sawit/
 ├── output/
 │   ├── output_RE.xlsx
 │   └── output_normalisasi.xlsx
-├── README.md
+├── environment.yml
+├── requirements.txt
+└── README.md
 ```
 
-## Petunjuk Penggunaan
+## Usage
 
-### 1. Kebutuhan Sistem
+### 1. System Requirements
 
-- Python 3.9. Versi ini dipakai pada *environment* Conda di HPC; tahap di Google Colab memakai Python bawaan Colab.
-- GPU sangat disarankan untuk *fine-tuning* BioBERT dan PubMedBERT (penelitian ini memakai Google Colab dengan GPU NVIDIA Tesla T4).
-- Qwen2.5-7B-Instruct dijalankan di HPC Mahameru BRIN menggunakan SLURM pada partisi `short` yang tidak memiliki GPU, sehingga berjalan di CPU (memori node 256 GB). Tahap ini akan lebih cepat jika GPU tersedia.
-- Koneksi internet untuk mengakses PubMed, PubTator3 API, NCBI E-utilities, dan Hugging Face.
+- Python 3.9. This version was used in the Conda environment on the HPC; the stages run on Google Colab use Colab's default Python.
+- A GPU is strongly recommended for fine-tuning BioBERT and PubMedBERT (this research used Google Colab with an NVIDIA Tesla T4 GPU).
+- Qwen2.5-7B-Instruct was run on the BRIN Mahameru HPC using SLURM on the `short` partition, which has no GPU, so it runs on CPU (256 GB node memory). This stage is faster if a GPU is available.
+- An internet connection to access PubMed, the PubTator3 API, NCBI E-utilities, and Hugging Face.
 
-### 2. Instalasi Lingkungan
+### 2. Environment Setup
 
-Penelitian ini menggunakan Python 3.9.
+This research uses Python 3.9.
 
 ```bash
-# Salin repositori
+# Clone the repository
 git clone https://github.com/tmelialab/skripsi.git
 cd skripsi/literature_mining-kelapa_sawit
 ```
 
-**Opsi A: Conda (disarankan, sama seperti pada HPC)**
+**Option A: Conda (recommended, same as on the HPC)**
 
 ```bash
 conda env create -f environment.yml
 conda activate env_skripsi
 ```
 
-**Opsi B: virtual environment (`venv`)**
+**Option B: virtual environment (`venv`)**
 
-Pastikan `python --version` menunjukkan Python 3.9.
+Make sure `python --version` shows Python 3.9.
 
 ```bash
 python -m venv .venv
-# Pada Windows:
+# On Windows:
 .venv\Scripts\activate
-# Pada Linux / macOS:
+# On Linux / macOS:
 source .venv/bin/activate
 
 pip install -r requirements.txt
 ```
 
-### 3. Menjalankan Kode
+### 3. Running the Code
 
-Buka antarmuka Jupyter:
+Open the Jupyter interface:
 
 ```bash
 jupyter lab
 ```
 
-Jalankan notebook secara berurutan mulai dari 01 hingga 08.
+Run the notebooks in order, from 01 to 08.
 
-> Isi email dan kunci akses NCBI sendiri pada notebook 01 sebelum mengambil data dari PubMed. Jangan mengunggah kunci tersebut ke GitHub.
+> Enter your own email and NCBI API key in notebook 01 before retrieving data from PubMed. Do not upload the key to GitHub.
 
-Untuk notebook 05 dan 06 di HPC dengan SLURM, ajukan tugas melalui skrip `sbatch`. Environment `env_skripsi` diaktifkan di dalam skrip tersebut.
+For notebooks 05 and 06 on the HPC with SLURM, submit the jobs with `sbatch` scripts. The `env_skripsi` environment is activated inside these scripts.
 
 ```bash
-sbatch submit_job.sh   # ekstraksi fungsi biologis dengan LLM (ekstraksi_function_qwen.py). ubah format file dari ipynb menjadi py
-sbatch submit_re.sh    # representasi semantik hingga ekstraksi relasi.  ubah format file dari ipynb menjadi py
+sbatch submit_job.sh   # biological function extraction with the LLM (ekstraksi_function_qwen.py); convert the notebook from .ipynb to .py first
+sbatch submit_re.sh    # semantic representation through relation extraction; convert the notebook from .ipynb to .py first
 ```
 
-Partisi `short` pada HPC tidak memiliki GPU, sehingga tahap ini berjalan di CPU.
+The `short` partition on the HPC has no GPU, so this stage runs on CPU.
 
-## Lisensi
+## License
 
-Proyek kode ini dilisensikan di bawah ketentuan MIT License. *(Ganti jika memakai lisensi lain.)*
+This code project is licensed under the terms of the MIT License. *(Change this if you use a different license.)*
