@@ -1,0 +1,10 @@
+Metrik Evaluasi,Nilai
+Subset Accuracy (Exact Match),75.86%
+Jaccard Similarity (Multi-label Acc),83.91%
+Hamming Loss (Error Rate),0.00038
+Macro Precision,45.98%
+Macro Recall,46.28%
+Macro F1-Score,45.30%
+Micro Precision,90.38%
+Micro Recall,87.76%
+Micro F1-Score,89.05%
