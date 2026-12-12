@@ -1,0 +1,7 @@
+File alignment: /mgpfs/home/hkhairani/penelitian/pipeline_penelitian/work/bb/adfa04cd17ac489447edf602bf3a5f/alignment.aln
+Referensi: 1_1
+ID sekuens: 1_1, 1_2, 1_3, 2_1, 2_2, 2_3
+Panjang alignment: 155018 kolom
+Panjang referensi tanpa gap: 154976 bp
+Koordinat variasi: 1-based.
+alignment.txt menandai kolom yang memiliki variasi pada setidaknya satu sampel dibanding referensi.

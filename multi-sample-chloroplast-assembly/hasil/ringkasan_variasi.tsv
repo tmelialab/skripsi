@@ -1,0 +1,6 @@
+Referensi	Sampel pembanding	Panjang alignment (kolom)	Panjang referensi (bp)	Substitusi (kejadian)	Insersi (blok)	Insersi (total bp)	Delesi (blok)	Delesi (total bp)	Total kejadian variasi
+1_1	1_2	155018	154976	0	0	0	0	0	0
+1_1	1_3	155018	154976	0	1	35	0	0	1
+1_1	2_1	155018	154976	18	7	42	2	26	27
+1_1	2_2	155018	154976	0	0	0	0	0	0
+1_1	2_3	155018	154976	0	0	0	0	0	0
