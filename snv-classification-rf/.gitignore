@@ -26,6 +26,12 @@ Lampiran_Skripsi/
 *.gz.tbi
 *.tsv
 *.csv
+!output/
+!output/*.csv
+output/clinvar_cleaned_grch38.csv
+output/clinvar_dbnsfp_merged.csv
+output/clinvar_dbnsfp_merged.xlsx
+output/dataset_latih_bersih_2class_NoSMOTE.csv
 *.parquet
 *.feather
 *.h5

@@ -1,0 +1,21 @@
+VariationID,chr,pos,ref,alt,label
+5,11,126275389,C,T,Pathogenic
+6,11,126277517,A,G,Likely pathogenic
+14,6,26093008,G,A,Benign
+18,6,26093215,G,T,Pathogenic
+19,6,26092916,A,C,Likely pathogenic
+20,2,19989284,T,C,Pathogenic
+21,2,19945787,T,C,Pathogenic
+23,2,19933469,C,T,Likely pathogenic
+27,20,25302322,G,A,Pathogenic
+30,10,97611535,G,T,Pathogenic
+31,10,97598852,C,T,Likely pathogenic
+32,10,97600167,G,T,Pathogenic
+33,10,97584912,G,C,Likely pathogenic
+34,10,97601925,T,G,Likely pathogenic
+35,2,61840319,G,A,Pathogenic
+36,2,61839695,T,A,Pathogenic
+38,2,61839437,G,A,Pathogenic
+39,2,61836075,G,A,Pathogenic
+42,19,36067415,G,C,Pathogenic
+43,19,36083099,C,T,Pathogenic

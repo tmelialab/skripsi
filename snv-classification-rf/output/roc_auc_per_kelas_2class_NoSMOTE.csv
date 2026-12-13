@@ -1,0 +1,4 @@
+Kelas,AUC
+Benign,0.9906
+Pathogenic,0.9906
+Macro (rata-rata),0.9906
