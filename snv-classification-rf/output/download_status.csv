@@ -1,0 +1,8 @@
+name,path,exists,size_bytes,size_human
+ClinVar Variant Summary,/content/drive/MyDrive/skripsi/data/ClinVar/variant_summary.txt.gz,True,441836319,441.8 MB
+WGS West Java VCF,/content/drive/MyDrive/skripsi/data/WGS_WestJava/WGS_WestJava_227.vcf.gz,True,1709629529,1.71 GB
+dbNSFP GRCh38 GZ,/content/drive/MyDrive/skripsi/data/dbNSFP/dbNSFP5.3a_grch38.gz,True,51902142316,51.90 GB
+dbNSFP GRCh38 TBI,/content/drive/MyDrive/skripsi/data/dbNSFP/dbNSFP5.3a_grch38.gz.tbi,True,881480,881.5 KB
+Preview ClinVar CSV,/content/drive/MyDrive/skripsi/data/Lampiran_Raw_ClinVar.csv,True,19123,19.1 KB
+Preview WGS CSV,/content/drive/MyDrive/skripsi/data/Lampiran_Raw_WGS.csv,True,258,258 B
+Preview dbNSFP CSV,/content/drive/MyDrive/skripsi/data/Lampiran_Raw_dbNSFP.csv,True,467,467 B
