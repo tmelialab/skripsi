@@ -71,7 +71,19 @@ Run the notebooks in the following order:
 3. **ESM-2 (`esm2_t33_650M_UR50D`)**
    - Pre-trained protein language model, available on Hugging Face as `facebook/esm2_t33_650M_UR50D`.
 
-*Note: the raw data files are not stored in this repository. Place them on Google Drive as described below.*
+*Note: the raw data files are not stored in this repository. Place them on Google Drive as described below. The train/test sets are hosted externally (see [Data and Outputs](#data-and-outputs)).*
+
+---
+
+## Data and Outputs
+
+Large files are hosted externally because they exceed GitHub's file size limit.
+
+| Content | Description | Link |
+| :--- | :--- | :---: |
+| `x_train` | Training features (ESM-2 embeddings), iterative stratified split (12,899 train proteins) | [Download](https://drive.google.com/file/d/1-yaWHgyaU1Whnba7rz7rSluwcbRfHz-Y/view?usp=sharing) |
+| `y_train` | Training labels (GO terms, 1,210 classes) | [Download](https://drive.google.com/file/d/15lPnzJiCx1TaumGqr-7kSJ62QqoC9y9M/view?usp=sharing) |
+| `y_test` | Test labels (GO terms, 1,210 classes; 3,248 test proteins) | [Download](https://drive.google.com/file/d/1or92N2eKWAPUlczbZDEGgagTERfHZJcS/view?usp=sharing) |
 
 ---
 
